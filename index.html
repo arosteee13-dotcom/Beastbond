@@ -1543,7 +1543,7 @@ async function recibe(entrando){const P='Profesora Ione Sáenz';
 async function laboratorio(){const P='Profesora Ione Sáenz';
  if(elegido!=null&&!localStorage.bestiario){recibe();return}
  if(elegido!=null){habla(P,['¿Qué tal con '+D[elegido].n+'? La Ruta 1 está al este.']);return}
- if(!await habla(P,['¡Leo, por fin! Te estaba esperando.','En la hierba alta viven criaturas salvajes. No puedes ir sin compañía.','Elige con quién quieres viajar.']))return;
+ if(!await habla(P,['¡Leo, por fin! Te estaba esperando.','En la hierba alta viven criaturas salvajes. No puedes ir sin compañía.','Cada criatura tiene un tipo: el fuego gana a la planta, la planta al agua y el agua al fuego.','En combate, LUCHAR abre tus ataques. Si una salvaje se queda sin fuerzas, un Vínculo de la BOLSA la puede capturar.','Puedes llevar hasta seis criaturas. El menú ☰ tiene el equipo, la bolsa y el bestiario.','Elige con quién quieres viajar.']))return;
  eligeInicial(P)}
 // pantalla de eleccion: un toque enseña la criatura y el boton la confirma
 const PERFIL=['Tranquilo y atento. Le encanta la hierba fresca.','Inquieto y valiente. Nunca se le apaga la chispa.','Curioso y alegre. Donde hay agua, allí está.'];
