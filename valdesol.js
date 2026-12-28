@@ -279,7 +279,7 @@ pon(sprite(44,26,()=>{r(5,20,38,5,SOMBRA);for(const x of[3,35])r(x,10,4,13,'#4a3
 // farolas: el cristal usa el color de las ventanas, asi se enciende de noche
 // la misma receta que el faro y la fuente: piedra redonda, contorno, luz por la izquierda, pixel doble
 let FAROLA;
-{const O='#23222e',M='#4a4a5e',H='#7c7c94',S='#34344a',L='#f8d048',C='#fff2a8',D='#d8982c';
+{const hazFarola=(L,C,D)=>{const O='#23222e',M='#4a4a5e',H='#7c7c94',S='#34344a';
 const caja=(x,y,w,h,c)=>{r(x+1,y,w-2,h,O);r(x,y+1,w,h-2,O);r(x+1,y+1,w-2,h-2,c)};
 const a=sprite(14,27,()=>{ov(7,24,5,2,SOMBRA);
  // pie de hierro
@@ -291,7 +291,9 @@ const a=sprite(14,27,()=>{ov(7,24,5,2,SOMBRA);
  caja(4,5,6,7,L);r(5,6,2,3,C);r(5,10,4,1,D);r(7,6,1,5,O);
  // tejadillo de hierro
  r(3,3,8,3,O);r(4,4,6,1,M);r(4,4,2,1,H);r(5,2,4,2,O);r(6,3,2,1,M);r(6,0,2,2,O)});
-FAROLA=hoja(28,54);const x=FAROLA.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(a,0,0,28,54)}
+const c=hoja(28,54),x=c.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(a,0,0,28,54);return c};
+// encendida (cristal amarillo) y apagada (cristal frio): sin luz no puede seguir brillando
+FAROLA=hazFarola('#f8d048','#fff2a8','#d8982c');FAROLA.apagada=hazFarola('#6a7894','#8c9ab4','#525e78')}
 const FAROLAS=[[5,5],[9,5],[4,12],[10,12],[5,15],[9,15],[5,20],[11,20]];
 for(const[x,y]of FAROLAS)pon(FAROLA,x*32+2,(y+1)*32-8);
 
@@ -878,7 +880,7 @@ const calle=b=>b>256&&b<394;   // a la izquierda ninguno pisa la entrada (filas 
   // el mismo oleaje que el río; las cajas son muro, muelle y boya
   const seco=[[0,200,202,237],[170,0,202,167],[174,124,312,182],[266,58,312,246],[324,236,342,256]];
   const agua=(c,ms)=>{for(let i=0;i<110;i++){const x=(i*137+ms/(i%3?70:45))%360-8|0,y=(i*61)%284+(Math.sin(ms/400+i)>.6?1:0),w=5+i*7%9;
-   if((x<176&&y<210)||seco.some(([a,b,d,e])=>x+w>a&&x<d&&y>=b&&y<e))continue;c.fillStyle=i%4?'#b8ecf6':'#6cbcdc';c.fillRect(x*2,y*2,w*2,2)}};
+   if((x<176&&y<210)||seco.some(([a,b,d,e])=>x+w>a&&x<d&&y>=b&&y<e))continue;c.fillStyle=i%4?'#b8ecf6':'#6cbcdc';c.fillRect(x*4,y*4,w*4,4)}};
  return{agua,puertas:[[7,4,'barquero']],suelo,cosas,mapa:G.map(f=>f.join(''))}})();
  return{puerto,puertas:puertasBr,pino:PINO,agua,suelo,cosas,mapa:G.map(f=>f.join(''))}})();
 
